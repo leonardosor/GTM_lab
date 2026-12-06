@@ -1,8 +1,8 @@
-import { CRITERIA, CRITERION_GROUPS, SEGMENTS, type CriterionGroup } from "@/data/segments";
-import { MOTIONS } from "@/data/motions";
-import { QUESTIONS } from "@/data/questions";
-import { typesForSegments } from "@/lib/ll97";
-import type { WorkbenchState } from "@/lib/store";
+import { CRITERIA, CRITERION_GROUPS, SEGMENTS, type CriterionGroup } from "../data/segments.ts";
+import { MOTIONS } from "../data/motions.ts";
+import { QUESTIONS } from "../data/questions.ts";
+import { typesForSegments } from "./ll97.ts";
+import type { WorkbenchState } from "./store.tsx";
 
 // Fit score out of 100: weighted fit ÷ (total weight × max fit of 5). `parts`
 // splits the unrounded score by criterion group, so the parts sum to it.
