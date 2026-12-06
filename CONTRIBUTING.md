@@ -26,12 +26,15 @@ are off, which is enough for most work. See the README for wiring them up.
 ## Before you open a pull request
 
 ```sh
-npm run check   # route types, tsc, eslint, all tests
+npm run check   # route types, tsc, eslint, unit and backend tests
 npm run build
 ```
 
 - **Add a test** when you add an input, output or check, or when you fix a bug (a test that fails
   before the fix). Tests use Node's built-in runner and live in `tests/*.test.mts`.
+- **Convex backend changes** (`convex/`) need tests in `tests/convex/*.test.ts`. They run with
+  Vitest and [convex-test](https://docs.convex.dev/testing/convex-test) against an in-memory backend,
+  so no Convex account is needed: `npm run test:convex`.
 - **Economics changes** (`src/lib/economics.ts`, `src/lib/format.ts`, `src/app/economics/`) must keep
   the golden scenarios in [TESTING.md](TESTING.md) unchanged, unless the change is meant to move them;
   say so in the PR.

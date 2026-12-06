@@ -99,7 +99,7 @@ labeled as such; the buildings, the law and the category benchmarks are real pub
 - Next.js 16 (App Router), React 19, Tailwind CSS 4
 - Convex: the shared pipeline and quotes, the AI token ledger, rate limits, a nightly demo reset
 - AI SDK 7 on Amazon Bedrock (or the Vercel AI Gateway), with structured output and tool calls
-- Node's built-in test runner: models, data checks and guardrails, no extra test framework
+- Node's built-in test runner for models, data checks and guardrails; Vitest + convex-test for the Convex backend
 
 ## Run it locally
 
@@ -118,7 +118,7 @@ set `APP_SERVER_SECRET` in both `.env.local` and the Convex deployment
 ## Checks
 
 ```sh
-npm run check   # route types, tsc, eslint, all tests
+npm run check   # route types, tsc, eslint, unit and backend tests
 npm run build
 ```
 
