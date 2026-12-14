@@ -6,41 +6,19 @@ import { CRITERIA } from "@/data/segments";
 import { QUESTIONS } from "@/data/questions";
 import type { WorkbenchState } from "@/lib/store";
 import { pressureSummary, rankMotions, rankSegments } from "@/lib/scoring";
-import { applySavingsBasis, DEFAULT_ECON, dealCost, intervals, monteCarlo, savedSavingsBasis, scenarios } from "@/lib/economics";
+import { dealCost, intervals, monteCarlo, scenarios } from "@/lib/economics";
 import { gradedProspects } from "@/lib/prospects";
 import { buildPlan, STATUS_LABEL } from "@/lib/plan";
-import { mergePlanDraft, SECTION_IDS } from "@/lib/plan-draft";
-import { mergeRedTeam } from "@/lib/red-team";
+import { SECTION_IDS } from "@/lib/plan-draft";
 import { COMPANY_RESEARCH } from "@/data/company-research";
 import { MODEL_VARIANCES } from "@/data/evidence";
 import { ALTERNATIVES, OFFER_LADDER, TALK_TRACK } from "@/data/gtm-strategy";
 import { positioningFor } from "@/lib/positioning";
+import { agentWorkbenchStateSchema, parseWorkbenchState } from "@/lib/workbench-state";
 
 const round = (x: number) => (Number.isFinite(x) ? Math.round(x) : x);
 
-const stateSchema = z.object({
-  weights: z.record(z.string(), z.number().finite()),
-  segmentScores: z.record(z.string(), z.record(z.string(), z.number().finite())),
-  motionScores: z.record(z.string(), z.object({ speed: z.number().finite(), scale: z.number().finite() })),
-  primaryMotion: z.string(),
-  answers: z.record(
-    z.string(),
-    z.object({ answer: z.string(), evidence: z.string(), rag: z.enum(["red", "amber", "green"]).nullable() }),
-  ),
-}).passthrough();
-
-export function parseWorkbenchState(input: unknown): WorkbenchState | null {
-  const result = stateSchema.safeParse(input);
-  if (!result.success) return null;
-  const state = result.data as WorkbenchState;
-  return {
-    ...state,
-    // Older clients may send savings without a basis; derive it as the store does.
-    ...(state.econ ? { econ: applySavingsBasis({ ...DEFAULT_ECON, ...state.econ, savingsBasis: savedSavingsBasis(state.econ) }) } : {}),
-    planDraft: mergePlanDraft(state.planDraft),
-    redTeam: mergeRedTeam(state.redTeam),
-  };
-}
+export { agentWorkbenchStateSchema, parseWorkbenchState };
 
 export const AGENT_MAX_STEPS = 6;
 export const AGENT_MAX_OUTPUT_TOKENS = 1_200;
@@ -209,4 +187,3 @@ export function createGtmAgent(state: WorkbenchState, ai: AiModel) {
   });
 }
 
-export { stateSchema as agentWorkbenchStateSchema };
